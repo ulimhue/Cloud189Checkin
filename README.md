@@ -31,18 +31,16 @@
 
 ### 设置账号密码
 
-新版本的 git Action 需要创建 environment 来配合使用，创建一个名为 user 的环境
+创建一个名为 user 的环境
 ![](https://cdn.jsdelivr.net/gh/wes-lin/Cloud189Checkin/image/env.png)
 
-方式一：编辑 user 环境，添加变量 TY_ACCOUNTS userName 和 password 为你的天翼账号和密码,可以添加多个账号如[{"userName":"账号 1","password":"账号 1 的密码"},{"userName":"账号 2","password":"账号 2 的密码"}]
+在 user 环境中添加 secret `TY_ACCOUNTS`，值为 JSON 数组，每项包含 `userName`（天翼账号）和 `password`（密码），支持任意数量的账号：
+[{"userName":"账号 1","password":"账号 1 的密码"},{"userName":"账号 2","password":"账号 2 的密码"}]
 ![](https://cdn.jsdelivr.net/gh/wes-lin/Cloud189Checkin/image/accounts.jpg)
 
-如果你遇到你账号密码中有特殊字符如#$等无法解析的[SyntaxError](https://github.com/wes-lin/Cloud189Checkin/issues/76),请在你的配置中将TY_ACCOUNTS用单引号包起来
-例如'[{"userName":"1234567890","password":"123334#$#$"}]'
+增减账号只需编辑 `TY_ACCOUNTS` 这个 secret 的内容。
 
-方式二：如果你的账号有多个并且经常变动，推荐这个方式
-同样在 user 环境中添加变量，用户名环境变量TY_USERNAME_{index},账号密码环境变量TY_PASSWORD_{index},如添加第一个账号则是TY_USERNAME_1，第一个账号密码是TY_PASSWORD_1,第二个账号则是TY_USERNAME_2，第二个账号密码是TY_PASSWORD_2,以此类推。
-![](https://cdn.jsdelivr.net/gh/wes-lin/Cloud189Checkin/image/account.png)
+密码包含 `#`、`$` 等特殊字符时，在 GitHub Secret 里按 JSON 原样填写即可，不需要加单引号；单引号包裹仅在本地 `.env` 文件配置时才需要。
 
 ## 设置推送
 
