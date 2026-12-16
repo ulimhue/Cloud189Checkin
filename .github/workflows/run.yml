@@ -14,6 +14,7 @@ jobs:
     environment: user
     steps:
       - name: 🔀 random delay 0-300 seconds
+        if: github.event_name == 'schedule'
         run: sleep $((RANDOM % 301))
 
       - name: 🔌 Check out code
